@@ -53,19 +53,6 @@ class SkyCoord(aSkyCoord):
 
         if isinstance(frame, BaseCoordinateFrame):
             new_frame_cls = frame.__class__
-            # Get frame attributes, allowing defaults to be overridden by
-            # explicitly set attributes of the source if ``merge_attributes``.
-            for attr in frame_transform_graph.frame_attributes:
-                self_val = getattr(self, attr, None)
-                frame_val = getattr(frame, attr, None)
-                if frame_val is not None and not (
-                    merge_attributes and frame.is_frame_attr_default(attr)
-                ):
-                    frame_kwargs[attr] = frame_val
-                elif self_val is not None and not self.is_frame_attr_default(attr):
-                    frame_kwargs[attr] = self_val
-                elif frame_val is not None:
-                    frame_kwargs[attr] = frame_val
         else:
             raise ValueError("Transform `frame` must be a frame name, class, or instance")
 
