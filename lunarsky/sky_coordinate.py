@@ -19,7 +19,7 @@ from .moon import MoonLocation, MoonLocationAttribute
 from .topo import LunarTopo
 
 
-class SkyCoord(aSkyCoord):
+class SkyCoord():
     def __init__(self, *args, **kwargs):
         loc = kwargs.get("location", None)
         if isinstance(loc, MoonLocation):
