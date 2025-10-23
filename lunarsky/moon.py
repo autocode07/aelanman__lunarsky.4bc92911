@@ -338,7 +338,6 @@ class MoonLocation(u.Quantity):
                 continue
             count = self.__class__._ref_count[ind]
             if count <= 1:
-                sid = self.__class__._inuse_stat_ids.pop(ind)
                 self.__class__._existing_locs.pop(ind)
                 self.__class__._avail_stat_ids.insert(0, sid)
                 remove_topo(stat_id)
